@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coquito Amarillo · Sabores de origen</title>
+  <meta name="description" content="Café de origen, arequipe artesanal, coquitos, bocadillo veleño, chocolate de mesa y panela pulverizada.">
+  <link rel="icon" href="assets/img/logo-fruto.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="adminBar" class="admin-bar" hidden>
+  <span>Modo administrador: cambia el precio en cada producto y pulsa Guardar.</span>
+  <button class="btn-mini" id="btnResetPrices">Restablecer precios</button>
+  <button class="btn-mini" id="btnChangePass">Cambiar clave</button>
+  <button class="btn-mini solid" id="btnExitAdmin">Salir</button>
+</div>
+
+<header class="site-header">
+  <a href="#inicio" class="brand" aria-label="Coquito Amarillo, inicio">
+    <img src="assets/img/logo-fruto.png" alt="" class="brand-fruit">
+    <img src="assets/img/logo-nombre.png" alt="Coquito Amarillo" class="brand-name">
+  </a>
+  <nav aria-label="Principal">
+    <a href="#productos">Productos</a>
+  </nav>
+  <button class="cart-btn" id="openCart" aria-label="Abrir carrito">
+    Carrito <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="hero-card blob">
+      <img src="assets/img/logo-fruto.png" alt="" class="hero-fruit">
+      <img src="assets/img/logo-nombre.png" alt="Coquito Amarillo" class="hero-name">
+      <a href="#productos" class="btn">Ver productos</a>
+    </div>
+    <div class="hero-products" aria-hidden="true">
+      <img src="assets/img/cafe.png" alt="">
+      <img src="assets/img/arequipe.png" alt="">
+      <img src="assets/img/coquitos.png" alt="">
+    </div>
+  </section>
+
+  <section class="products" id="productos">
+    <h2>Nuestros productos</h2>
+    <p class="lead">Elige la cantidad y agrégalos al carrito.</p>
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <img src="assets/img/logo-nombre.png" alt="Coquito Amarillo">
+  <p>© <span id="year"></span> Coquito Amarillo. Precios en pesos colombianos (COP).</p>
+  <button class="link-btn" id="btnAdmin">Acceso administrador</button>
+</footer>
+
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Carrito de compras" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Tu carrito</h2>
+    <button class="close" id="closeCart" aria-label="Cerrar carrito">×</button>
+  </div>
+  <ul class="cart-list" id="cartList"></ul>
+  <div class="drawer-foot">
+    <div class="total-row"><span>Total</span><strong id="cartTotal">$0</strong></div>
+    <button class="btn" id="btnCheckout" disabled>Continuar con el pedido</button>
+    <button class="link-btn" id="btnClear">Vaciar carrito</button>
+  </div>
+</aside>
+
+
+<dialog id="checkoutDialog">
+  <form id="checkoutForm" novalidate>
+    <div class="drawer-head">
+      <h2>Datos de entrega</h2>
+      <button type="button" class="close" data-close aria-label="Cerrar">×</button>
+    </div>
+    <label>Nombre completo
+      <input name="nombre" type="text" autocomplete="name" required>
+      <small class="err"></small>
+    </label>
+    <label>Correo electrónico
+      <input name="correo" type="email" autocomplete="email" required>
+      <small class="err"></small>
+    </label>
+    <label>Dirección de entrega
+      <input name="direccion" type="text" autocomplete="street-address" required>
+      <small class="err"></small>
+    </label>
+    <label>Ciudad
+      <input name="ciudad" type="text" autocomplete="address-level2" required>
+      <small class="err"></small>
+    </label>
+    <div class="total-row"><span>Total a pagar</span><strong id="checkoutTotal">$0</strong></div>
+    <button class="btn" type="submit">Confirmar pedido</button>
+  </form>
+</dialog>
+
+
+
+<dialog id="doneDialog">
+  <div class="drawer-head">
+    <h2>¡Pedido recibido!</h2>
+    <button type="button" class="close" data-close aria-label="Cerrar">×</button>
+  </div>
+  <div id="doneBody"></div>
+  <button class="btn" data-close>Seguir comprando</button>
+</dialog>
+
+
+
+<dialog id="adminDialog">
+  <form id="adminForm">
+    <div class="drawer-head">
+      <h2>Modo administrador</h2>
+      <button type="button" class="close" data-close aria-label="Cerrar">×</button>
+    </div>
+    <label>Clave
+      <input type="password" id="adminPass" autocomplete="current-password" required>
+      <small class="err" id="adminErr"></small>
+    </label>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
